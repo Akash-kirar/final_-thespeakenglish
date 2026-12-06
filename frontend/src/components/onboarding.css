@@ -1,0 +1,285 @@
+.intro-screen {
+  --intro-ink: #16233a;
+  --intro-muted: #506079;
+  --intro-accent: #345ac6;
+  --intro-primary: #294fc1;
+  --intro-primary-ink: #fff;
+  --intro-line: #cbd5e4;
+  --intro-background: #eff3fb;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-inline: clamp(1.25rem, 5.5vw, 6rem);
+  background: var(--intro-background);
+  color: var(--intro-ink);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.intro-screen-dark {
+  --voice-mark-color: #ffffff;
+  --voice-wave-color: #afc1ff;
+  --intro-ink: #f7f8ff;
+  --intro-muted: #c3cce2;
+  --intro-accent: #afc1ff;
+  --intro-primary: #b2c3ff;
+  --intro-primary-ink: #101c3b;
+  --intro-line: #344059;
+  --intro-background: #10192b;
+}
+
+.intro-header,
+.intro-hero,
+.intro-features,
+.intro-goal-layout {
+  width: min(100%, 90rem);
+  margin-inline: auto;
+}
+
+.intro-header {
+  min-height: clamp(4.5rem, 9vh, 6.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border-bottom: 1px solid var(--intro-line);
+}
+
+.intro-brand, .intro-brand-mark, .intro-link, .intro-back, .intro-button, .intro-features button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.intro-brand {
+  gap: .6rem;
+  font-size: clamp(1.06rem, 1.5vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.intro-brand-mark {
+  width: 2.625rem;
+  height: 2.625rem;
+  flex-shrink: 0;
+}
+
+.intro-brand-accent { color: var(--intro-accent); }
+
+.intro-link, .intro-back {
+  gap: .3rem;
+  min-height: 2.75rem;
+  color: var(--intro-muted);
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.intro-link:hover, .intro-back:hover { color: var(--intro-accent); }
+
+.intro-hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding-block: clamp(2rem, 5vh, 5rem);
+}
+
+.intro-copy { min-width: 0; }
+
+.intro-title {
+  font-family: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-size: clamp(4rem, 7.2vw, 8rem);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: .99;
+  text-wrap: balance;
+}
+
+.intro-title em {
+  display: block;
+  color: var(--intro-accent);
+  font-style: normal;
+}
+
+.intro-title-medium { font-size: clamp(3.2rem, 5.7vw, 6.4rem); }
+
+.intro-description {
+  max-width: 31rem;
+  margin-top: clamp(1rem, 2vw, 1.8rem);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--intro-muted);
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.intro-button {
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: .8rem 1.6rem;
+  gap: .8rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--intro-primary);
+  color: var(--intro-primary-ink);
+  font-size: .95rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.intro-button:hover { filter: brightness(1.09); }
+.intro-button:active { transform: translateY(1px); }
+
+.intro-button-secondary {
+  border-color: var(--intro-line);
+  background: transparent;
+  color: var(--intro-ink);
+}
+
+.intro-button-secondary:hover { border-color: var(--intro-accent); }
+
+.intro-photo {
+  position: relative;
+  height: clamp(24rem, 62svh, 43rem);
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.8vw, 3rem);
+  background: #26354b;
+}
+
+.intro-photo img, .intro-goal-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.intro-photo-portrait img { object-position: 50% 32%; }
+
+.intro-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: clamp(1.15rem, 3.2vh, 2.25rem);
+  border-top: 1px solid var(--intro-line);
+}
+
+.intro-features button {
+  gap: .75rem;
+  min-height: 2.8rem;
+  text-align: left;
+  font-size: clamp(.78rem, 1.1vw, 1.02rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intro-features button:not(:first-child) { padding-left: clamp(.75rem, 2vw, 2rem); border-left: 1px solid var(--intro-line); }
+.intro-features button svg { flex-shrink: 0; color: var(--intro-accent); }
+.intro-features button:hover span { text-decoration: underline; text-underline-offset: .24em; }
+.intro-screen :is(button, input):focus-visible { outline: 3px solid var(--intro-accent); outline-offset: 4px; }
+
+.intro-goal-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 8rem);
+  padding-block: clamp(2rem, 5vh, 5rem);
+}
+
+.intro-goal-copy .intro-title { margin-top: .6rem; }
+.intro-goal-photo {
+  max-width: 23rem;
+  height: clamp(10rem, 24vh, 17rem);
+  margin-top: 2rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.intro-goal-photo img { object-position: 50% 32%; }
+.intro-options { display: grid; gap: .62rem; border: 0; }
+.intro-goal-form > .intro-button { width: 100%; margin-top: 1.15rem; }
+
+.intro-option {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--intro-line);
+  border-radius: 1rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.intro-option:has(input:checked) { background: #e4ebff; border-color: var(--intro-primary); }
+.intro-option:has(input:focus-visible) { outline: 3px solid var(--intro-primary); outline-offset: 2px; }
+.intro-option:hover { border-color: var(--intro-accent); }
+
+.intro-option-icon, .intro-option-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.intro-option-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #edf1fb;
+  color: var(--intro-primary);
+  border-radius: .75rem;
+}
+
+.intro-option-text { flex: 1; }
+.intro-option-text strong, .intro-option-text > span { display: block; }
+.intro-option-text strong { font-size: .95rem; }
+.intro-option-text > span { margin-top: .2rem; font-size: .78rem; color: var(--intro-muted); line-height: 1.45; }
+.intro-option-check { width: 1.22rem; height: 1.22rem; border-radius: 50%; border: 1px solid #a7b2c5; }
+.intro-option:has(input:checked) .intro-option-check { background: var(--intro-primary); border-color: var(--intro-primary); color: white; }
+
+.intro-slide-nav { display: flex; margin-top: .85rem; align-items: center; gap: .25rem; }
+.intro-slide-nav button { min-height: 2.75rem; min-width: 1.5rem; cursor: pointer; }
+.intro-slide-nav button::before { content: ''; display: block; width: 100%; height: .32rem; border-radius: .4rem; background: var(--intro-line); }
+.intro-slide-nav button[aria-current]::before { background: var(--intro-primary); }
+
+@media (max-width: 760px) {
+  .intro-header { min-height: 4.1rem; }
+  .intro-brand-mark { width: 2.25rem; height: 2.25rem; }
+
+  .intro-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    row-gap: 0;
+    padding-block: clamp(1.35rem, 3.25svh, 2.2rem);
+  }
+
+  .intro-copy { display: contents; }
+  .intro-title { grid-row: 1; font-size: clamp(3.3rem, 10.8vw, 5.5rem); }
+  .intro-title em { display: inline; }
+  .intro-title-medium { font-size: clamp(2.55rem, 8.5vw, 4.5rem); }
+  .intro-description { grid-row: 2; margin-top: .75rem; font-size: 1rem; line-height: 1.5; }
+  .intro-photo { grid-row: 3; margin-top: 1.25rem; height: clamp(11rem, 31svh, 22rem); }
+  .intro-photo-portrait img { object-position: 50% 27%; }
+  .intro-slide-nav { grid-row: 4; }
+  .intro-actions { grid-row: 5; margin-top: 1.15rem; }
+  .intro-actions .intro-button { flex: 1; }
+  .intro-actions .intro-button-secondary { flex: .7; }
+  .intro-features { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: .6rem; }
+  .intro-features button { min-height: 2.6rem; gap: .55rem; font-size: .76rem; }
+  .intro-features button svg { width: 1.05rem; height: 1.05rem; }
+  .intro-features button:not(:first-child) { padding-left: 0; border-left: 0; }
+  .intro-goal-layout { grid-template-columns: 1fr; align-content: start; gap: 1.5rem; padding-block: 1rem 2rem; }
+  .intro-goal-photo { display: none; }
+  .intro-option { gap: .75rem; padding: .72rem .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-button { transition: none; }
+}
