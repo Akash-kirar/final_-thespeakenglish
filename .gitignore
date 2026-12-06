@@ -1,0 +1,23 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Local secrets: never commit any real environment file
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Local tools and editor files
+.qodo/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Unused generated assets
+metadata.json
+frontend/public/assets/aistudio/
